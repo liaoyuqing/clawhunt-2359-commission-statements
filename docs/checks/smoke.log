@@ -1,0 +1,17 @@
+starting uvicorn on port 8099
+healthz: {"status":"ok"}
+record: id=24ba2441-08aa-4da9-a98e-a4a8391b9d32 amount_cents=250000 status=effective
+statement: id=6cd68c5e-9109-4c8c-9670-891344fc1beb total=250000 payable=250000 carry_over=0
+send: status=sent due_at=2026-12-15T09:54:21.760379+08:00
+confirm: status=confirmed
+approve: status=approved
+lock: status=locked
+detail: records=1 events=5 status=locked
+events: generated,sent,confirmed,approved,locked
+recalculate locked 2031-05: target=2031-06 redirected=True
+SMOKE OK
+server stderr tail:
+INFO:     Started server process [30764]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8099 (Press CTRL+C to quit)

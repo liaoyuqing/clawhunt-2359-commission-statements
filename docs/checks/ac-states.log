@@ -1,0 +1,39 @@
+== AC1: only the owning salesperson may confirm/dispute ==
+PASS send as manager -> 200 sent | expected=200 actual=200
+PASS salesperson B confirm A statement -> 403 | expected=403 actual=403
+PASS error code is not_statement_owner | expected='not_statement_owner' actual='not_statement_owner'
+PASS salesperson B dispute A statement -> 403 | expected=403 actual=403
+PASS manager confirm -> 403 (role guard) | expected=403 actual=403
+PASS owner A confirm -> 200 | expected=200 actual=200
+PASS status after owner confirm | expected='confirmed' actual='confirmed'
+PASS confirmed_at is set | expected=True actual=True
+== AC2: lock freezes the period; later recalculation lands in next month ==
+PASS pending record excluded from total | expected=80000 actual=80000
+PASS finance lock -> 200 | expected=200 actual=200
+PASS statement status after lock | expected='locked' actual='locked'
+PASS every 2026-02 record now locked | expected=2 actual=2
+PASS regenerating a locked period -> 409 | expected=409 actual=409
+PASS 409 code is period_locked | expected='period_locked' actual='period_locked'
+PASS recalculate locked period -> 200 | expected=200 actual=200
+PASS requested_period stays 2026-02 | expected='2026-02' actual='2026-02'
+PASS target_period redirected to 2026-03 | expected='2026-03' actual='2026-03'
+PASS redirected flag | expected=True actual=True
+PASS new record period is 2026-03 | expected='2026-03' actual='2026-03'
+PASS new record remembers source_period | expected='2026-02' actual='2026-02'
+PASS 2026-02 record count unchanged | expected=2 actual=2
+== AC3: negative totals produce payable 0 and carry into next month ==
+PASS 2026-04 total_cents | expected=-30000 actual=-30000
+PASS 2026-04 payable_cents | expected=0 actual=0
+PASS 2026-04 carry_over_cents | expected=-30000 actual=-30000
+PASS 2026-05 carry_in_cents | expected=-30000 actual=-30000
+PASS 2026-05 total_cents | expected=10000 actual=10000
+PASS 2026-05 payable_cents (net -20000) | expected=0 actual=0
+PASS 2026-05 carry_over_cents (still negative) | expected=-20000 actual=-20000
+== AC4: five business days then auto_confirmed (frozen clock) ==
+PASS due_at = Fri 2026-01-02 + 5 business days (UTC) | expected=FakeDatetime(2026, 1, 9, 10, 0, tzinfo=datetime.timezone.utc) actual=FakeDatetime(2026, 1, 9, 10, 0, tzinfo=datetime.timezone.utc)
+PASS sweep one second before due -> 0 | expected=0 actual=0
+PASS sweep at due -> 1 | expected=1 actual=1
+PASS auto_confirmed flag true | expected=True actual=True
+PASS status confirmed | expected='confirmed' actual='confirmed'
+PASS confirmed_at = deadline (UTC) | expected=FakeDatetime(2026, 1, 9, 10, 0, tzinfo=datetime.timezone.utc) actual=FakeDatetime(2026, 1, 9, 10, 0, tzinfo=datetime.timezone.utc)
+ALL AC CHECKS PASSED

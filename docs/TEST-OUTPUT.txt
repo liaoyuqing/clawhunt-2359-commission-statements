@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.16, pytest-8.3.4, pluggy-1.7.0 -- E:\AI接单\Clawhunt\delivery\work\2359\repo\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\AI接单\Clawhunt\delivery\work\2359\repo
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_ac1_permissions.py::test_owner_can_confirm_own_statement PASSED [  3%]
+tests/test_ac1_permissions.py::test_other_salesperson_cannot_confirm_or_dispute PASSED [  7%]
+tests/test_ac1_permissions.py::test_manager_cannot_confirm_but_can_send_and_approve PASSED [ 11%]
+tests/test_ac1_permissions.py::test_owner_can_dispute_with_reason PASSED [ 14%]
+tests/test_ac1_permissions.py::test_list_is_scoped_to_the_salesperson PASSED [ 18%]
+tests/test_ac2_lock_period.py::test_lock_freezes_records_and_redirects_recalculation PASSED [ 22%]
+tests/test_ac2_lock_period.py::test_second_locked_period_redirects_to_following_month PASSED [ 25%]
+tests/test_ac2_lock_period.py::test_lock_requires_finance_and_approved_status PASSED [ 29%]
+tests/test_ac3_negative_carry.py::test_negative_total_is_carried_over PASSED [ 33%]
+tests/test_ac3_negative_carry.py::test_positive_total_with_prior_carry_is_capped_correctly PASSED [ 37%]
+tests/test_ac4_auto_confirm.py::test_due_at_is_five_business_days_after_send PASSED [ 40%]
+tests/test_ac4_auto_confirm.py::test_weekend_is_skipped_in_the_deadline PASSED [ 44%]
+tests/test_ac4_auto_confirm.py::test_sweep_does_not_confirm_before_deadline PASSED [ 48%]
+tests/test_ac4_auto_confirm.py::test_sweep_auto_confirms_at_deadline PASSED [ 51%]
+tests/test_ac4_auto_confirm.py::test_manual_confirm_before_deadline_is_not_flagged_auto PASSED [ 55%]
+tests/test_calculations.py::test_compute_amounts_matrix PASSED           [ 59%]
+tests/test_calculations.py::test_business_days PASSED                    [ 62%]
+tests/test_calculations.py::test_period_math PASSED                      [ 66%]
+tests/test_state_flow.py::test_full_happy_path_records_every_event PASSED [ 70%]
+tests/test_state_flow.py::test_invalid_transitions_are_rejected PASSED   [ 74%]
+tests/test_state_flow.py::test_dispute_validation PASSED                 [ 77%]
+tests/test_state_flow.py::test_unauthenticated_and_unknown_roles PASSED  [ 81%]
+tests/test_state_flow.py::test_generate_is_idempotent PASSED             [ 85%]
+tests/test_state_flow.py::test_invalid_period_and_amount_validation PASSED [ 88%]
+tests/test_state_flow.py::test_unknown_statement_returns_404 PASSED      [ 92%]
+tests/test_state_flow.py::test_other_org_cannot_see_statement PASSED     [ 96%]
+tests/test_state_flow.py::test_finance_can_create_records_but_not_send PASSED [100%]
+
+============================= 27 passed in 59.28s =============================
